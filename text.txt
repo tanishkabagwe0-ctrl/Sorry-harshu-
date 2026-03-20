@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sorry Harshu 💛</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #ffd6e0, #fff0f5);
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Slideshow */
+.slideshow {
+    width: 100%;
+    height: 300px;
+    position: relative;
+    overflow: hidden;
+}
+
+.slideshow img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    position: absolute;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+.slideshow img.active {
+    opacity: 1;
+}
+
+/* Card */
+.card {
+    background: white;
+    padding: 25px;
+    margin: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+h1 {
+    color: #ff4d6d;
+}
+
+p {
+    color: #444;
+    font-size: 15px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background-color: #ff4d6d;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #ff1f4b;
+}
+
+#loveMsg {
+    margin-top: 15px;
+    color: #ff4d6d;
+    font-weight: bold;
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp 5s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 0.7; }
+    100% { transform: translateY(-800px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="slideshow">
+    <img src="pic1.jpg" class="active">
+    <img src="pic2.jpg">
+    <img src="pic3.jpg">
+</div>
+
+<div class="card">
+    <h1>Sorry Harshu 😔💛</h1>
+
+    <p>
+        Hey Harshu… kal mi kharach khup thakleli hote 🥺  
+        Gudi Padwa mule full divas energy geli…  
+        Mala tujashi bolaycha hota pan zhop aali 😞  
+    </p>
+
+    <p>
+        Sakali pan mala chest pain mule khup trass hota…  
+        mhanun mi walk la yeu shakle nahi 😔  
+    </p>
+
+    <p>
+        Pan tu majhi khup special ahes 💖  
+        Mala aplyat asa gap nako rahu… please ragu nako na 🥺  
+    </p>
+
+    <button onclick="showLove()">Click kar na please 💖</button>
+
+    <p id="loveMsg"></p>
+</div>
+
+<script>
+/* Slideshow */
+let slides = document.querySelectorAll(".slideshow img");
+let index = 0;
+
+setInterval(() => {
+    slides[index].classList.remove("active");
+    index = (index + 1) % slides.length;
+    slides[index].classList.add("active");
+}, 2500);
+
+/* Love message */
+function showLove() {
+    document.getElementById("loveMsg").innerHTML =
+    "Harshu 😭💛 tu majhi favourite person ahes… please forgive me na 🥺💖";
+}
+
+/* Floating hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
